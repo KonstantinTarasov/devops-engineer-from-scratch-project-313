@@ -1,11 +1,17 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# URL для подключения к PostgreSQL
-DATABASE_URL = "postgresql://konst:MyStrongPass123@localhost:5432/link_shortener"
+# URL для подключения к PostgreSQL, перенесли в .env
+
+# загружаем переменные из .env
+load_dotenv()
+
+db_url = os.getenv("DATABASE_URL")
 
 # Создаем движок SQLAlchemy
-engine = create_engine(DATABASE_URL)
+engine = create_engine(db_url)
 
 # делаем через sql
 
